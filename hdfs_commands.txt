@@ -1,0 +1,51 @@
+# HDFS Commands Log
+
+## 1. Start Hadoop HDFS
+```bash
+start-dfs.cmd
+```
+
+## 2. Check Java and Hadoop
+```bash
+java -version
+hadoop version
+```
+
+## 3. Check running Hadoop services
+```bash
+jps
+```
+
+## 4. List HDFS root
+```bash
+hdfs dfs -ls /
+```
+
+## 5. Create project directories
+```bash
+hdfs dfs -mkdir -p /bigdata/raw
+hdfs dfs -mkdir -p /bigdata/cleaned
+hdfs dfs -mkdir -p /bigdata/output
+```
+
+## 6. Upload raw dataset
+```bash
+hdfs dfs -put "D:\fcds\Datasets\train.csv" /bigdata/raw/
+```
+
+## 7. Verify project directories
+```bash
+hdfs dfs -ls /bigdata
+hdfs dfs -ls /bigdata/raw
+```
+
+## 8. Verify cleaned Parquet output
+```bash
+hdfs dfs -ls /bigdata/cleaned
+hdfs dfs -ls /bigdata/cleaned/nyc_taxi_parquet
+```
+
+## 9. Check dataset storage size
+```bash
+hdfs dfs -du -h /bigdata/raw/train.csv
+```
