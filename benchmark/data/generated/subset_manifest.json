@@ -1,0 +1,46 @@
+{
+  "generated_at_utc": "2026-12-12T14:41:19.233869+00:00",
+  "source_parquet_dir": "C:\\Users\\fares\\OneDrive\\Desktop\\Big-Data-Analytics-Final-Project\\data\\nyc_taxi_parquet",
+  "total_source_records": 1458537,
+  "seed": 42,
+  "export_columns": [
+    "id",
+    "pickup_datetime",
+    "trip_duration"
+  ],
+  "nested_subsets": true,
+  "subsets": [
+    {
+      "fraction": 0.1,
+      "label": "10pct",
+      "target_count": 145854,
+      "actual_count": 145854,
+      "file_path": "C:\\Users\\fares\\OneDrive\\Desktop\\Big-Data-Analytics-Final-Project\\member_7_benchmark\\data\\generated\\nyc_taxi_10pct.csv",
+      "file_size_bytes": 4998570
+    },
+    {
+      "fraction": 0.25,
+      "label": "25pct",
+      "target_count": 364634,
+      "actual_count": 364634,
+      "file_path": "C:\\Users\\fares\\OneDrive\\Desktop\\Big-Data-Analytics-Final-Project\\member_7_benchmark\\data\\generated\\nyc_taxi_25pct.csv",
+      "file_size_bytes": 12496242
+    },
+    {
+      "fraction": 0.5,
+      "label": "50pct",
+      "target_count": 729268,
+      "actual_count": 729268,
+      "file_path": "C:\\Users\\fares\\OneDrive\\Desktop\\Big-Data-Analytics-Final-Project\\member_7_benchmark\\data\\generated\\nyc_taxi_50pct.csv",
+      "file_size_bytes": 24992988
+    },
+    {
+      "fraction": 1.0,
+      "label": "100pct",
+      "target_count": 1458537,
+      "actual_count": 1458537,
+      "file_path": "C:\\Users\\fares\\OneDrive\\Desktop\\Big-Data-Analytics-Final-Project\\member_7_benchmark\\data\\generated\\nyc_taxi_100pct.csv",
+      "file_size_bytes": 49985807
+    }
+  ]
+}

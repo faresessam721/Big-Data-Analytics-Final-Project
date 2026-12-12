@@ -1,0 +1,82 @@
+# Member 7 Benchmarking Module Configuration
+# All file paths are resolved relative to the member_7_benchmark/ directory unless absolute.
+
+dataset:
+  source_parquet_dir: "C:/Users/fares/OneDrive/Desktop/Big-Data-Analytics-Final-Project/data/nyc_taxi_parquet"
+  generated_dir: "benchmark/data/generated"
+  # Columns required by the analytical task (no cleaning or filtering is performed)
+  timestamp_column: "pickup_datetime"
+  duration_column: "trip_duration"
+  # Normalized CSV columns exported for fair cross-technology comparison
+  export_columns:
+    - "id"
+    - "pickup_datetime"
+    - "trip_duration"
+
+sampling:
+  seed: 42
+  # Percentages expressed as fractions in ascending order (nested subsets: 10% ⊂ 25% ⊂ 50% ⊂ 100%)
+  fractions:
+    - 0.10
+    - 0.25
+    - 0.50
+    - 1.00
+  subset_manifest: "benchmark/data/generated/subset_manifest.json"
+
+benchmark:
+  runs_per_experiment: 3
+  results_csv: "benchmark/results/benchmark_results.csv"
+  comparison_tables_dir: "benchmark/results/comparison_tables"
+  runs_output_dir: "benchmark/results/runs"
+  reference_implementation: "pandas"
+  validation:
+    abs_tol: 1.0e-4
+    rel_tol: 1.0e-6
+
+spark:
+  master: "local[*]"
+  app_name_prefix: "Benchmark"
+  driver_memory: "4g"
+  shuffle_partitions: 8
+  timezone: "UTC"
+
+hadoop:
+  # Set streaming_jar and hdfs paths when running on a configured Hadoop cluster
+  hadoop_cmd: "hadoop"
+  hdfs_cmd: "hdfs"
+  streaming_jar: ""
+  hdfs_input_dir: "/bigdata/benchmark/input"
+  hdfs_output_base_dir: "/bigdata/benchmark/output"
+  num_reducers: 1
+  use_combiner: true
+
+implementations:
+  # You can swap any script path below to point to a teammate's implementation
+  pandas:
+    enabled: true
+    mode: "local_python"
+    script: "benchmark/src/pandas_implementation.py"
+    label: "Pandas"
+
+  pyspark_rdd:
+    enabled: true
+    mode: "local_python"
+    script: "benchmark/pyspark/rdd_implementation.py"
+    label: "PySpark RDD"
+
+  pyspark_dataframe:
+    enabled: true
+    mode: "local_python"
+    script: "benchmark/pyspark/dataframe_implementation.py"
+    label: "PySpark DataFrame"
+
+  hadoop_mapreduce:
+    # Set enabled: true once Hadoop Streaming (HDFS + streaming_jar) is configured.
+    # For local pipe testing without HDFS, set mode: "local_pipe".
+    enabled: true
+    mode: "local_pipe"
+    mapper_script: "benchmark/mapreduce/mapper.py"
+    combiner_script: "benchmark/mapreduce/reducer.py"
+    combiner_args: "--combiner"
+    reducer_script: "benchmark/mapreduce/reducer.py"
+    label: "Hadoop MapReduce"

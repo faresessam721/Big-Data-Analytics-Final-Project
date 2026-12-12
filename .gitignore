@@ -26,11 +26,31 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# Python
+# Generated benchmark datasets (large CSVs / Parquet subsets)
+data/generated/*
+!data/generated/.gitkeep
+
+# Temporary and runtime artifacts
+data/tmp/
+*.csv
+*.parquet
+*.orc
+*.avro
+
+# MapReduce / Spark local outputs and scratch dirs
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python artifacts
 __pycache__/
+*.py[cod]
+*$py.class
 *.pyc
+.pytest_cache/
 .venv/
 venv/
+*.log
 
 # Jupyter
 .ipynb_checkpoints/
