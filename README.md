@@ -22,3 +22,9 @@ In this project, will design, implement, and evaluate an end-to-end Big Data Ana
 ### Phase 4 — Advanced Analytics 
 • Machine Learning using MLlib: Defined a relevant machine learning problem, prepared features using PySpark MLlib, implemented and compared at least two suitable algorithms, evaluate the models using appropriate metrics, and interpret the results. 
 Real-Time Analytics using Structured Streaming: Implemented a simulated real-time data ingestion pipeline using Spark Structured Streaming, applied streaming transformations and aggregations, performed at least one window-based analysis, displayed and measured processing latency and interpret the results. 
+
+
+## How to run it:
+1-after you get the data run the jupter notebook from notebooks folder this will do the cleaning.
+2-open the powershell in the project folder and run this command:python benchmark/src/benchmark_runner.py to run the benchmark.
+3-the ML part run the python script in ml folder.
